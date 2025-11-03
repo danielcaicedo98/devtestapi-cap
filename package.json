@@ -19,7 +19,6 @@
     "build": "mbt build -t gen --mtar mta.tar",
     "deploy": "cf deploy gen/mta.tar"
   },
-  "private": true,
   "cds": {
     "requires": {
       "API_BUSINESS_PARTNER": {
@@ -33,8 +32,6 @@
         },
         "auth": "xsuaa"
       },
-      "destinations": true,
-      "connectivity": true,
       "API_MATERIAL_STOCK_SRV": {
         "kind": "odata-v2",
         "model": "srv/external/API_MATERIAL_STOCK_SRV",
@@ -42,6 +39,19 @@
           "credentials": {
             "destination": "DEVTESTAPI_DEST",
             "path": "/sap/opu/odata/sap/API_MATERIAL_STOCK_SRV"
+          }
+        },
+        "auth": "xsuaa"
+      },
+      "private": true,
+      "destinations": true,
+      "connectivity": true,
+      "CE_PURCHASEORDER_0001": {
+        "kind": "odata",
+        "model": "srv/external/CE_PURCHASEORDER_0001",
+        "[production]": {
+          "credentials": {
+            "destination": "DEVPURCHASE_DEST"
           }
         },
         "auth": "xsuaa"

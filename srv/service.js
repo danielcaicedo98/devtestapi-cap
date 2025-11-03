@@ -1,9 +1,9 @@
 const cds = require('@sap/cds');
 
-module.exports = async (srv) => {
-  const remote = await cds.connect.to('API_BUSINESS_PARTNER');
+module.exports = cds.service.impl(async function() {
+  const external = await cds.connect.to('CE_PURCHASEORDER_0001');
 
-  srv.on('READ', ['BusinessPartner', 'Supplier', 'SupplierCompany', 'SupplierPurchasingOrg'], async (req) => {
-    return remote.run(req.query);
+  this.on('READ', 'PurchaseOrders', async req => {
+    return external.run(req.query);
   });
-};
+});
