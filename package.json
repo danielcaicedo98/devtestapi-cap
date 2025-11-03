@@ -34,7 +34,18 @@
         "auth": "xsuaa"
       },
       "destinations": true,
-      "connectivity": true
+      "connectivity": true,
+      "API_MATERIAL_STOCK_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_MATERIAL_STOCK_SRV",
+        "[production]": {
+          "credentials": {
+            "destination": "DEVTESTAPI_DEST",
+            "path": "/sap/opu/odata/sap/API_MATERIAL_STOCK_SRV"
+          }
+        },
+        "auth": "xsuaa"
+      }
     }
   }
 }
