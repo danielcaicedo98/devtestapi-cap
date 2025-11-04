@@ -6,6 +6,7 @@ service MyPurchaseOrderService {
     Supplier,
     CompanyCode,
     PurchasingOrganization,
-    PurchasingGroup
+    PurchasingGroup,
+    PurchasingProcessingStatus
   };
 }
